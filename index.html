@@ -42,32 +42,32 @@ h1{font-size:clamp(44px,8vw,76px);line-height:1.05;font-weight:700}h1 small{disp
 <div>
 <h1>韓 婕<small>かん しょう　HAN JIE</small></h1>
 <p>建物の構造設計から、トンネルの安全性評価へ。計算と計測の両方から構造物を見て、AIで作業を改善しています。</p></div>
-<ul><li><a href="#projects"><b>構造設計</b><span>建築設計事務所で約1年、RC造とS造を担当</span></a></li><li><a href="#tunnel"><b>安全性評価</b><span>東京都立大学大学院 博士後期課程で研究中</span></a></li><li><a href="#tool"><b>業務効率化</b><span>グラフの読み取りを1枚約2時間から1分以内に短縮</span></a></li></ul>
+<ul><li><a href="#projects"><b>構造設計</b><span>建築設計事務所で約1年、RC造とS造を担当</span></a></li><li><a href="#tunnel"><b>安全性評価</b><span>東京都立大学大学院 博士後期課程で研究中</span></a></li><li><a href="#tool"><b>業務効率化</b><span>2軸グラフの読み取りとExcel出力を1枚あたり約2時間から1分以内に短縮</span></a></li></ul>
 </div></div></header>
 
 <style>
-.sw{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}button{font:700 16px/1.3 inherit;font-family:inherit;min-height:44px;padding:8px 18px;border:2px solid var(--mark);background:transparent;color:var(--mark);border-radius:4px;cursor:pointer}button[aria-pressed=true],.go{background:var(--blue);border-color:var(--blue);color:#fff}
+.sw{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}button{font-family:inherit;font-weight:700;font-size:16px;line-height:1.3;min-height:44px;padding:8px 18px;border:2px solid var(--mark);background:transparent;color:var(--mark);border-radius:4px;cursor:pointer}button[aria-pressed=true],.go{background:var(--blue);border-color:var(--blue);color:#fff}
 .g32{margin-top:44px}.g32>p{margin:8px 0 18px}.g32 b.eq{color:var(--mark)}
 .r32{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 24px;border-top:1px solid var(--line);padding:16px 12px;align-items:center}.r32 svg{grid-row:span 2}.r32 b{align-self:end;font-size:17px}.r32 span{align-self:start}
 .r32.key{background:#e6effd;border-top-color:var(--blue)}.r32.key span{font-weight:700;color:#174fae}
 @media(min-width:800px){.r32{grid-template-columns:150px 9em minmax(0,1fr)}.r32 svg{grid-row:auto}.r32 b,.r32 span{align-self:center}}
 </style>
 <section class="band" id="basement"><div class="in">
-<h2>基準に計算方法がない地下室を、<br>実用的なモデルで解く</h2>
-<p class="lead">傾斜地の地下室は、一面または二面が開放され、土圧が左右で釣り合いません。中国の設計基準には、全体の計算方法が明確に示されていませんでした。</p>
+<h2>設計基準に明示されていない<br>半開放型地下室の耐震解析</h2>
+<p class="lead">傾斜地にある半開放型地下室では、一面または二面が開放され、土圧が左右で釣り合いません。当時の中国の設計基準には、このような地下室全体の計算方法が明確に示されていませんでした。</p>
 <div class="two">
 <figure><div class="sw"><button id="one" aria-pressed="true">一面開放</button><button id="both" aria-pressed="false">二面開放</button></div>
-<svg id="base" viewBox="0 0 560 350" role="img" aria-label="地下室と土の拘束を圧縮材に置き換えたモデルの概念図"></svg>
+<svg id="base" viewBox="0 0 560 350" role="img" aria-label="地下室と地盤の拘束を圧縮材に置き換えたモデルの概念図"></svg>
 <figcaption class="small">概念図。寸法と層数は実際の計算モデルとは異なります。</figcaption></figure>
 <div>
-<h3>土の拘束を「圧縮材」に置き換える</h3>
-<p>土を丸ごとモデル化すると計算量が大きく、設計段階では使いにくくなります。そこで、土の拘束を各階の節点に付けた圧縮材に置き換えました。剛性は、地盤の係数、深さ、負担面積から求めます。</p>
+<h3>地盤の拘束を「圧縮材」に置き換える</h3>
+<p>土を丸ごとモデル化すると計算量が大きく、設計段階では使いにくくなります。そこで、地盤の拘束を各階の節点に付けた圧縮材に置き換えました。剛性は、地盤の係数、深さ、負担面積から求めます。</p>
 <p style="margin-top:14px">これにより、地上の建物と同じ応答スペクトル法で計算できます。計算にはYJKを使いました。</p>
 <h3 style="margin-top:26px">担当</h3><p>モデル作成、計算、結果の分析、執筆。共著論文（第二著者）として2019年に発表しました。</p>
 <p class="small" style="margin-top:10px"><a href="#papers">論文の掲載情報を見る</a></p>
 </div></div>
-<div class="g32"><h3>四つの条件で、設計の扱いが変わる</h3>
-<p>スパン数4種（5、10、20、30）× 層数2種 × 開放面2種 × 土の拘束の有無 ＝ <b class="eq">32モデル</b>を計算し、比較しました。図の青い面が開放側、灰色が土です。</p>
+<div class="g32"><h3>32モデルの比較から得た設計上の知見</h3>
+<p>スパン数4種（5、10、20、30）× 層数2種 × 開放面2種 × 地盤の拘束の有無 ＝ <b class="eq">32モデル</b>を計算し、比較しました。図の青い面が開放側、灰色が地盤です。以下は今回の解析条件で得た結果です。</p>
 <div id="r32"></div></div>
 </div></section>
 
@@ -91,11 +91,11 @@ h1{font-size:clamp(44px,8vw,76px);line-height:1.05;font-weight:700}h1 small{disp
 </style>
 <div class="tn"><div class="fg">
 <figure><svg viewBox="0 0 220 140" role="img" aria-label="一つの測点で、周方向、軸方向、斜め2方向の4方向に計測する図"><g stroke="#1f63d6" stroke-width="5" stroke-linecap="round"><path d="M80 20L80 120"/><path d="M30 70L130 70"/><path d="M44 34L116 106"/><path d="M44 106L116 34"/></g><circle cx="80" cy="70" r="9" fill="#333" stroke="#fff" stroke-width="2"/><g font-size="14" fill="#1a1a1a"><text x="90" y="20">周方向</text><text x="138" y="75">軸方向</text><text x="124" y="38">斜め45°</text><text x="124" y="116">斜め45°</text></g></svg><figcaption><b>各点で4方向に計測</b><br>覆工では1断面に9点</figcaption></figure>
-<figure><svg viewBox="0 0 300 92" role="img" aria-label="3回の計測で、同じ位置がいつも低い架空の例"><g stroke="#fff" stroke-width="1.5"><path d="M8.0 54.0A42 42 0 0 1 10.5 39.6L26.5 45.4A25 25 0 0 0 25.0 54.0Z" fill="#eceff1"/><path d="M10.5 39.6A42 42 0 0 1 17.8 27.0L30.8 37.9A25 25 0 0 0 26.5 45.4Z" fill="#f3c9c4"/><path d="M17.8 27.0A42 42 0 0 1 29.0 17.6L37.5 32.3A25 25 0 0 0 30.8 37.9Z" fill="#eceff1"/><path d="M29.0 17.6A42 42 0 0 1 42.7 12.6L45.7 29.4A25 25 0 0 0 37.5 32.3Z" fill="#a9c6f4"/><path d="M42.7 12.6A42 42 0 0 1 57.3 12.6L54.3 29.4A25 25 0 0 0 45.7 29.4Z" fill="#eceff1"/><path d="M57.3 12.6A42 42 0 0 1 71.0 17.6L62.5 32.3A25 25 0 0 0 54.3 29.4Z" fill="#e29a92"/><path d="M71.0 17.6A42 42 0 0 1 82.2 27.0L69.2 37.9A25 25 0 0 0 62.5 32.3Z" fill="#1f63d6"/><path d="M82.2 27.0A42 42 0 0 1 89.5 39.6L73.5 45.4A25 25 0 0 0 69.2 37.9Z" fill="#a9c6f4"/><path d="M89.5 39.6A42 42 0 0 1 92.0 54.0L75.0 54.0A25 25 0 0 0 73.5 45.4Z" fill="#eceff1"/><path d="M108.0 54.0A42 42 0 0 1 110.5 39.6L126.5 45.4A25 25 0 0 0 125.0 54.0Z" fill="#a9c6f4"/><path d="M110.5 39.6A42 42 0 0 1 117.8 27.0L130.8 37.9A25 25 0 0 0 126.5 45.4Z" fill="#eceff1"/><path d="M117.8 27.0A42 42 0 0 1 129.0 17.6L137.5 32.3A25 25 0 0 0 130.8 37.9Z" fill="#f3c9c4"/><path d="M129.0 17.6A42 42 0 0 1 142.7 12.6L145.7 29.4A25 25 0 0 0 137.5 32.3Z" fill="#eceff1"/><path d="M142.7 12.6A42 42 0 0 1 157.3 12.6L154.3 29.4A25 25 0 0 0 145.7 29.4Z" fill="#f3c9c4"/><path d="M157.3 12.6A42 42 0 0 1 171.0 17.6L162.5 32.3A25 25 0 0 0 154.3 29.4Z" fill="#eceff1"/><path d="M171.0 17.6A42 42 0 0 1 182.2 27.0L169.2 37.9A25 25 0 0 0 162.5 32.3Z" fill="#1f63d6"/><path d="M182.2 27.0A42 42 0 0 1 189.5 39.6L173.5 45.4A25 25 0 0 0 169.2 37.9Z" fill="#eceff1"/><path d="M189.5 39.6A42 42 0 0 1 192.0 54.0L175.0 54.0A25 25 0 0 0 173.5 45.4Z" fill="#f3c9c4"/><path d="M208.0 54.0A42 42 0 0 1 210.5 39.6L226.5 45.4A25 25 0 0 0 225.0 54.0Z" fill="#eceff1"/><path d="M210.5 39.6A42 42 0 0 1 217.8 27.0L230.8 37.9A25 25 0 0 0 226.5 45.4Z" fill="#f3c9c4"/><path d="M217.8 27.0A42 42 0 0 1 229.0 17.6L237.5 32.3A25 25 0 0 0 230.8 37.9Z" fill="#eceff1"/><path d="M229.0 17.6A42 42 0 0 1 242.7 12.6L245.7 29.4A25 25 0 0 0 237.5 32.3Z" fill="#eceff1"/><path d="M242.7 12.6A42 42 0 0 1 257.3 12.6L254.3 29.4A25 25 0 0 0 245.7 29.4Z" fill="#e29a92"/><path d="M257.3 12.6A42 42 0 0 1 271.0 17.6L262.5 32.3A25 25 0 0 0 254.3 29.4Z" fill="#f3c9c4"/><path d="M271.0 17.6A42 42 0 0 1 282.2 27.0L269.2 37.9A25 25 0 0 0 262.5 32.3Z" fill="#1f63d6"/><path d="M282.2 27.0A42 42 0 0 1 289.5 39.6L273.5 45.4A25 25 0 0 0 269.2 37.9Z" fill="#a9c6f4"/><path d="M289.5 39.6A42 42 0 0 1 292.0 54.0L275.0 54.0A25 25 0 0 0 273.5 45.4Z" fill="#eceff1"/></g><g font-size="14" fill="#1a1a1a" text-anchor="middle"><text x="50" y="80">1回目</text><text x="150" y="80">2回目</text><text x="250" y="80">3回目</text></g></svg><figcaption><b>位置ごとの分布を時期で比べる</b><br>青は断面の中で遅い位置、赤は速い位置。いつも青い位置は、注意が必要な候補です（架空のデータ）。</figcaption></figure></div>
+<figure><svg viewBox="0 0 300 92" role="img" aria-label="3回の計測で、同じ位置がいつも低い架空の例"><g stroke="#fff" stroke-width="1.5"><path d="M8.0 54.0A42 42 0 0 1 10.5 39.6L26.5 45.4A25 25 0 0 0 25.0 54.0Z" fill="#eceff1"/><path d="M10.5 39.6A42 42 0 0 1 17.8 27.0L30.8 37.9A25 25 0 0 0 26.5 45.4Z" fill="#f3c9c4"/><path d="M17.8 27.0A42 42 0 0 1 29.0 17.6L37.5 32.3A25 25 0 0 0 30.8 37.9Z" fill="#eceff1"/><path d="M29.0 17.6A42 42 0 0 1 42.7 12.6L45.7 29.4A25 25 0 0 0 37.5 32.3Z" fill="#a9c6f4"/><path d="M42.7 12.6A42 42 0 0 1 57.3 12.6L54.3 29.4A25 25 0 0 0 45.7 29.4Z" fill="#eceff1"/><path d="M57.3 12.6A42 42 0 0 1 71.0 17.6L62.5 32.3A25 25 0 0 0 54.3 29.4Z" fill="#e29a92"/><path d="M71.0 17.6A42 42 0 0 1 82.2 27.0L69.2 37.9A25 25 0 0 0 62.5 32.3Z" fill="#1f63d6"/><path d="M82.2 27.0A42 42 0 0 1 89.5 39.6L73.5 45.4A25 25 0 0 0 69.2 37.9Z" fill="#a9c6f4"/><path d="M89.5 39.6A42 42 0 0 1 92.0 54.0L75.0 54.0A25 25 0 0 0 73.5 45.4Z" fill="#eceff1"/><path d="M108.0 54.0A42 42 0 0 1 110.5 39.6L126.5 45.4A25 25 0 0 0 125.0 54.0Z" fill="#a9c6f4"/><path d="M110.5 39.6A42 42 0 0 1 117.8 27.0L130.8 37.9A25 25 0 0 0 126.5 45.4Z" fill="#eceff1"/><path d="M117.8 27.0A42 42 0 0 1 129.0 17.6L137.5 32.3A25 25 0 0 0 130.8 37.9Z" fill="#f3c9c4"/><path d="M129.0 17.6A42 42 0 0 1 142.7 12.6L145.7 29.4A25 25 0 0 0 137.5 32.3Z" fill="#eceff1"/><path d="M142.7 12.6A42 42 0 0 1 157.3 12.6L154.3 29.4A25 25 0 0 0 145.7 29.4Z" fill="#f3c9c4"/><path d="M157.3 12.6A42 42 0 0 1 171.0 17.6L162.5 32.3A25 25 0 0 0 154.3 29.4Z" fill="#eceff1"/><path d="M171.0 17.6A42 42 0 0 1 182.2 27.0L169.2 37.9A25 25 0 0 0 162.5 32.3Z" fill="#1f63d6"/><path d="M182.2 27.0A42 42 0 0 1 189.5 39.6L173.5 45.4A25 25 0 0 0 169.2 37.9Z" fill="#eceff1"/><path d="M189.5 39.6A42 42 0 0 1 192.0 54.0L175.0 54.0A25 25 0 0 0 173.5 45.4Z" fill="#f3c9c4"/><path d="M208.0 54.0A42 42 0 0 1 210.5 39.6L226.5 45.4A25 25 0 0 0 225.0 54.0Z" fill="#eceff1"/><path d="M210.5 39.6A42 42 0 0 1 217.8 27.0L230.8 37.9A25 25 0 0 0 226.5 45.4Z" fill="#f3c9c4"/><path d="M217.8 27.0A42 42 0 0 1 229.0 17.6L237.5 32.3A25 25 0 0 0 230.8 37.9Z" fill="#eceff1"/><path d="M229.0 17.6A42 42 0 0 1 242.7 12.6L245.7 29.4A25 25 0 0 0 237.5 32.3Z" fill="#eceff1"/><path d="M242.7 12.6A42 42 0 0 1 257.3 12.6L254.3 29.4A25 25 0 0 0 245.7 29.4Z" fill="#e29a92"/><path d="M257.3 12.6A42 42 0 0 1 271.0 17.6L262.5 32.3A25 25 0 0 0 254.3 29.4Z" fill="#f3c9c4"/><path d="M271.0 17.6A42 42 0 0 1 282.2 27.0L269.2 37.9A25 25 0 0 0 262.5 32.3Z" fill="#1f63d6"/><path d="M282.2 27.0A42 42 0 0 1 289.5 39.6L273.5 45.4A25 25 0 0 0 269.2 37.9Z" fill="#a9c6f4"/><path d="M289.5 39.6A42 42 0 0 1 292.0 54.0L275.0 54.0A25 25 0 0 0 273.5 45.4Z" fill="#eceff1"/></g><g font-size="14" fill="#1a1a1a" text-anchor="middle"><text x="50" y="80">1回目</text><text x="150" y="80">2回目</text><text x="250" y="80">3回目</text></g></svg><figcaption><b>位置ごとの分布を時期で比べる</b><br>断面内で相対的に遅い位置を青、速い位置を赤で示しています。繰り返し同じ傾向が見られる位置を、詳しく調べる候補とします（説明用の架空データ）。</figcaption></figure></div>
 <dl class="qa">
 <dt>難しいところ</dt><dd>超音波の速さには、応力だけでなく、温度、湿度、コンクリートの含水状態や、測る方向も影響する可能性があります。そのため、環境も同時に記録し、計測値の変化をそのまま応力の変化とは判断しません。</dd>
 <dt>取り組み方</dt><dd>計測値を断面、時期、方向ごとに標準化し、同じ条件の中で互いに比べます。応力の絶対値を求めるのではなく、周囲と比べて傾向が違う位置を見つけ、注意が必要な場所を絞り込みます。</dd>
-<dt>わかったこと（2026年 土木学会全国大会で報告）</dt><dd>超音波の速さの分布は、局所的な応力の不均一を見つけるのに有効でした。一方、全体の応力の大きさとの関係は、さらに検証が必要です。<a href="https://pub.confit.atlas.jp/ja/event/jsce2026/presentation/VI-1274">発表のページ</a></dd>
+<dt>わかったこと（2026年 土木学会全国大会で報告）</dt><dd>超音波伝播速度の空間分布から、局所的な応力状態の違いを捉えられる可能性が示されました。応力の大きさとの定量的な関係については、さらに検証が必要です。<a href="https://pub.confit.atlas.jp/ja/event/jsce2026/presentation/VI-1274">発表のページ</a></dd>
 <dt>目指すこと</dt><dd>トンネルを壊さずに、注意が必要な場所を早く見つけ、点検や補修の優先順位の判断に役立つ方法をつくることです。計測と解析の両方を根拠に、構造物の安全性を判断できるようにします。</dd>
 </dl></div>
 <div class="steps">
@@ -104,7 +104,7 @@ h1{font-size:clamp(44px,8vw,76px);line-height:1.05;font-weight:700}h1 small{disp
 <div><h3>数値解析</h3><p>MIDAS GTS NXで、3層の地山、吹付けコンクリート、鋼アーチ支保工、ロックボルトをモデル化。掘削から支保までを2次元で再現し、計測値から地山の条件を逆解析しています。</p></div>
 <div><h3>データ分析</h3><p>Pythonで、断面、時期、方向ごとに標準化。測点ごとの分布図と集計表を一括で出力。機械学習（ランダムフォレスト、TabPFN）による応力状態の分類と予測も試しています。精度にはまだ課題があり、原因を検討しています。</p></div>
 </div>
-<div class="na"><h3>数値解析：計算と実測の違いを確かめる</h3><div class="two" style="margin-top:18px">
+<div class="na"><h3>数値解析で計算と実測の違いを確かめる</h3><div class="two" style="margin-top:18px">
 <figure><svg viewBox="0 0 460 300" role="img" aria-label="トンネル周辺の地山を区分した解析モデルの概念図"><rect width="460" height="60" fill="#e6eaed"/><rect y="60" width="460" height="180" fill="#cfd6da"/><rect y="240" width="460" height="60" fill="#aab3b8"/><path d="M60 80H230V170H60Z" fill="#f2c4b4"/><path d="M230 80H400V170H230Z" fill="#b9cff3"/><g stroke="#6b757b" stroke-width="2" stroke-dasharray="6 5"><path d="M0 60H460M0 240H460"/></g><g stroke="#4c565c" stroke-width="4" stroke-linecap="round"><path d="M290 154L317 147"/><path d="M277 130L299 112"/><path d="M256 114L268 88"/><path d="M230 108L230 80"/><path d="M204 114L192 88"/><path d="M183 130L161 112"/><path d="M170 154L143 147"/></g><path d="M172 205V170A58 58 0 0 1 288 170V205Q230 222 172 205Z" fill="#8f999f"/><path d="M178 203V170A52 52 0 0 1 282 170V203Q230 218 178 203Z" fill="#fff" stroke="#1f2224" stroke-width="4"/><g font-size="16" fill="#1a1a1a"><text x="12" y="36">上の層</text><text x="12" y="226">中間の層</text><text x="12" y="276">下の層</text><text x="70" y="104">弱い地山</text><text x="390" y="104" text-anchor="end">硬い地山</text><text x="230" y="180" text-anchor="middle">トンネル</text><text x="312" y="200">ロックボルト</text></g><path d="M308 194L308 158" stroke="#4c565c" stroke-width="1.5"/></svg><figcaption class="small" style="margin-top:8px">地山を硬さで区分した解析モデルの概念図。位置や寸法は実際と異なります。</figcaption></figure>
 <div><h3 style="font-size:18px">モデルの作り方</h3><p style="margin-top:4px">地山を3層に分け、切羽の観察記録をもとに硬い部分と弱い部分を設定しました。掘削から支保までの施工段階を順に再現します。</p><h3 style="font-size:18px;margin-top:20px">結果の確かめ方</h3><p style="margin-top:4px">計算した内空変位と沈下を現場の計測値と比べます。合わない部分は無理に値を合わせず、地山の条件とモデルの限界の両方から原因を検討しています。例えば、切羽が通過した後の沈下は、時間の影響を考慮しない2次元モデルでは十分に再現できません。</p></div></div>
 </div>
@@ -117,11 +117,11 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font
 #msg{min-height:3.5em;margin-top:12px;font-weight:700}
 </style>
 <section class="band" id="tool"><div class="in">
-<h2>グラフの読み取りを、<br>約2時間から1分以内へ</h2>
-<p class="lead">現場の元データが届く前は、手元のグラフから数値を読み取る必要がありました。公開ツールは左右の縦軸を区別できなかったため、AIを活用してPythonのコードを修正し、軸ごとに読み取れるようにしました。</p>
+<h2>2軸グラフの読み取りとExcel出力を、<br>約2時間から1分以内へ</h2>
+<p class="lead">現場から元の計測データが届く前に、手元のグラフから数値を読み取る必要がありました。GitHubで見つけた公開ツールでは左右の縦軸を区別できなかったため、AIを活用してPythonのコードを修正し、各系列の値を対応する縦軸の目盛りに沿って読み取れるようにしました。</p>
 <div class="ba"><div>手作業<div class="v" style="display:flex"><span style="flex:1"></span><b>約2時間</b></div></div><div>改良後<div class="v" style="display:flex"><span class="s"></span><b>1分以内</b></div></div></div>
 <p style="margin-top:18px">後日入手した実測データと照合し、比較した範囲での読み取り誤差は最大0.1%以下でした。</p>
-<h3 style="margin-top:44px">デモ：軸を区別すると、何が変わるか</h3>
+<h3 style="margin-top:44px">左右の縦軸を区別する読み取りデモ</h3>
 <p class="small">説明用に作ったデモで、実際のツールとは別のものです。データは架空です。画像の色から点を見つけ、座標を数値に換算しています。</p>
 <div class="two" style="margin-top:18px">
 <div><canvas id="cv" width="720" height="470" role="img" aria-label="左右に縦軸がある架空のグラフ"></canvas>
@@ -152,7 +152,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font
 <section class="band" id="career"><div class="in"><h2>経歴・スキル</h2>
 <div class="two" style="margin-top:0">
 <dl class="tl">
-<dt>2024.4 – 現在</dt><dd>東京都立大学大学院 博士後期課程<br><span class="small">トンネルの安全性評価。2028年3月修了予定</span></dd>
+<dt>2024.4 – 現在</dt><dd>東京都立大学大学院 博士後期課程<br><span class="small">トンネルの覆工コンクリートおよび鋼アーチ支保工の安全性評価</span></dd>
 <dt>2022.4 – 2024.3</dt><dd>東京都立大学大学院 博士前期課程<br><span class="small">砂の飽和度が非排水せん断時の強度特性に及ぼす影響</span></dd>
 <dt>2021.1 – 2022.3</dt><dd>関西語言学院（京都）</dd>
 <dt>2020.5 – 2020.11</dt><dd>山西省鑫紀元房地産開発有限公司<br><span class="small">中国・不動産開発会社。プロジェクトマネージャー補佐。有給の長期インターンシップ</span></dd>
@@ -198,7 +198,7 @@ const box=(n,two)=>{const h=n*26,y=42,S='#aab3b8',T='#c6cdd1',B='#1f63d6';
  s+=`<path d="M20 ${y}H92V${y+h}H20Z" fill="${B}" stroke="#333" stroke-width="2"/>`;
  if(n>1)s+=`<path d="M20 ${y+26}H92${two?'L128 48':''}" fill="none" stroke="#fff" stroke-width="3"/>`;
  return `<svg viewBox="0 8 170 90" aria-hidden="true">${s}</svg>`};
-$('r32').innerHTML=[[1,0,'1層・一面開放','土の拘束を省略して設計できる。'],[1,1,'1層・二面開放','拘束の有無の両方を計算し、不利な結果で設計する。'],[2,0,'2層・一面開放','拘束を考慮すると、地下2階の柱・梁の鉄筋量が最大で約25%減る（30スパンの場合）。両方を計算し、不利な結果で設計する。'],[2,1,'2層・二面開放','拘束を考慮すると、地下2階の柱・梁の鉄筋量が約35～39%減る。一方、スパン数が多いと、変形と基底せん断力がかえって増える。開放側の付近に耐震壁を追加することが望ましい。']].map((r,i)=>`<div class="r32${i>2?' key':''}">${box(r[0],r[1])}<b>${r[2]}</b><span>${r[3]}</span></div>`).join('');
+$('r32').innerHTML=[[1,0,'1層・一面開放','今回の解析条件では、地盤の拘束を省略できると判断しました。'],[1,1,'1層・二面開放','拘束の有無の両方を計算し、不利な結果で設計する。'],[2,0,'2層・一面開放','拘束を考慮すると、地下2階の柱・梁の鉄筋量が最大で約25%減る（30スパンの場合）。両方を計算し、不利な結果で設計する。'],[2,1,'2層・二面開放','拘束を考慮すると、地下2階の柱・梁の鉄筋量が約35～39%減る。一方、スパン数が多いと、変形と基底せん断力がかえって増える。開放側の付近に耐震壁を追加することが望ましい。']].map((r,i)=>`<div class="r32${i>2?' key':''}">${box(r[0],r[1])}<b>${r[2]}</b><span>${r[3]}</span></div>`).join('');
 
 /* 読み取りデモ：キャンバスの画素から点を検出して数値に換算 */
 const cv=$('cv'),c=cv.getContext('2d',{willReadFrequently:true}),X0=80,X1=640,Y0=400,Y1=50;
@@ -224,7 +224,7 @@ const rows=(a,b,bad)=>{$('tb').innerHTML=days.map((d,i)=>`<tr><td>${d}</td><td>$
 const read=mix=>{chart();const a=find(BLK),b=find(BLU),val=(p,m)=>(Y0-p[1])/(Y0-Y1)*m;
  rows(a.map(p=>val(p,20)),b.map(p=>val(p,mix?20:8)),mix);
  [[a,'#777'],[b,mix?'#d92c2c':'#1f63d6']].forEach(([l,k])=>l.forEach(p=>{c.strokeStyle=k;c.lineWidth=3;c.beginPath();c.arc(p[0],p[1],17,0,7);c.stroke()}));
- $('msg').textContent=mix?'応力の点も左軸（0～20）で換算したため、値が2.5倍になりました。':'黒の点は左軸、青の点は右軸で換算し、両方とも元の値と合いました。'};
+ $('msg').textContent=mix?'応力も左軸（0～20）の目盛りで換算したため、本来の約2.5倍の値になりました。':'黒の点は左軸、青の点は右軸で換算しました。表の表示桁数では、両方とも元の値と一致します。'};
 const reset=()=>{chart();rows();$('msg').textContent='ボタンを押すと、画像から点を検出して表に書き込みます。'};
 $('sep').onclick=()=>read(false);$('mix').onclick=()=>read(true);$('rst').onclick=reset;
 read(false);document.fonts?.ready.then(()=>read(false));
